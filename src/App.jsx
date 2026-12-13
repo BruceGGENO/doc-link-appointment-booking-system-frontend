@@ -5,6 +5,7 @@ import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import MedicalFieldPage from "./pages/MedicalFieldPage";
 import ConsultationRoomPage from "./pages/ConsultationRoomPage";
+import MemberPage from "./pages/MemberPage";
 
 function App() {
   return (
@@ -13,8 +14,8 @@ function App() {
 
         <Route index element={<HomePage />} />
         <Route path="medical-fields" element={<MedicalFieldPage />} />
-        <Route path="consultation-rooms" element={<ConsultationRoomPage />}
-        />
+        <Route path="consultation-rooms" element={<ConsultationRoomPage />} />
+        <Route path="members" element={<MemberPage />} />
 
         <Route path="*" element={<NotFoundPage />} />
 
