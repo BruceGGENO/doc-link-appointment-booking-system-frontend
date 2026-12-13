@@ -70,7 +70,7 @@ function HomePage() {
                                 className="group bg-white border border-slate-200 rounded-xl p-6 
                            transition-all duration-300 ease-in-out
                            hover:bg-[#f1e6df] hover:border-[#b35c24]
-                           hover:shadow-lg hover:-translate-y-1"
+                           shadow-lg shadow-gray-400 hover:-translate-y-1"
                             >
                                 <div className="flex justify-between items-center">
 

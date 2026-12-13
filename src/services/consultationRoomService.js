@@ -11,3 +11,6 @@ export const updateConsultationRoom = (id, data) =>
 
 export const deleteConsultationRoom = (id) =>
     api.delete(`/consultation-rooms/delete/${id}`);
+
+export const getFreeConsultationRooms = () =>
+    api.get("/consultation-rooms/free");

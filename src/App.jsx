@@ -4,6 +4,7 @@ import Layout from "./components/Layout";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import MedicalFieldPage from "./pages/MedicalFieldPage";
+import ConsultationRoomPage from "./pages/ConsultationRoomPage";
 
 function App() {
   return (
@@ -12,6 +13,8 @@ function App() {
 
         <Route index element={<HomePage />} />
         <Route path="medical-fields" element={<MedicalFieldPage />} />
+        <Route path="consultation-rooms" element={<ConsultationRoomPage />}
+        />
 
         <Route path="*" element={<NotFoundPage />} />
 
