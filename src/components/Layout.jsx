@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink, Outlet } from "react-router";
 import HeartLogo from '../assets/heart-rate.png'
 
+
 import {
     House,
     Users,
@@ -51,14 +52,12 @@ function Layout() {
     ];
 
     return (
-        <div className="min-h-screen p-3 sm:p-5 lg:p-8">
+        <div className="h-dvh overflow-hidden p-3 sm:p-5 lg:p-8">
 
             <div
-                className="relative flex min-h-[calc(100dvh-24px)]
-                   sm:min-h-[calc(100dvh-40px)]
-                   lg:min-h-[calc(100dvh-64px)]
+                className="relative flex h-full min-h-0 overflow-hidden
                    rounded-3xl border border-white/30
-                   bg-black/5 backdrop-blur-xl
+                   bg-black/20 backdrop-blur-xl
                    shadow-2xl shadow-teal-950/20"
             >
 
@@ -84,8 +83,7 @@ function Layout() {
                             ? "translate-x-0"
                             : "-translate-x-full"
                         }
-                      lg:sticky lg:top-8
-                      lg:h-[calc(100dvh-64px)]
+                      lg:relative lg:inset-auto lg:h-full
                       lg:translate-x-0`}
                 >
 
@@ -156,46 +154,21 @@ function Layout() {
                         </div>
                     </nav>
 
-                    <div className="mx-6 border-t border-white/20 py-6">
-
-                        <div className="flex items-center gap-3">
-
-                            <div
-                                className="flex h-11 w-11 shrink-0
-                           items-center justify-center
-                           rounded-full border border-white/20
-                           bg-white/20 text-sm font-semibold"
-                            >
-                                BG
-                            </div>
-
-                            <div>
-                                <p className="text-sm font-semibold">
-                                    DocLink
-                                </p>
-
-                                <p className="mt-1 text-xs text-white/65">
-                                    Healthcare System
-                                </p>
-                            </div>
-
-                        </div>
-                    </div>
 
                 </aside>
 
                 <div
-                    className="relative m-2 min-w-0 flex-1
-                     rounded-2xl bg-white
-                     shadow-lg shadow-teal-950/5
-                     lg:ml-0"
+                    className="relative m-2 flex min-h-0 min-w-0
+             flex-1 flex-col overflow-hidden
+             rounded-2xl bg-white shadow-lg
+             lg:ml-0"
                 >
 
                     <header
-                        className="flex h-18 items-center
-                       justify-between gap-4
-                       border-b border-slate-100
-                       px-5 lg:px-8"
+                        className="flex h-18 shrink-0 items-center
+             justify-between gap-4
+             border-b border-slate-100
+             px-5 lg:px-8"
                     >
 
                         <div className="flex items-center gap-4">
@@ -216,20 +189,21 @@ function Layout() {
                             className="flex h-10 w-10 shrink-0
                          items-center justify-center
                          rounded-full border-2
-                         text-sm font-bold text-[#0EA5E9]"
+                         text-sm font-bold text-[#b35c24]"
                         >
                             BG
                         </div>
 
                     </header>
 
-                    <main className="p-5 lg:p-8">
+                    <main className="min-h-0 flex-1 overflow-y-auto
+             overflow-x-hidden p-5 lg:p-8">
                         <Outlet />
                     </main>
 
                 </div>
             </div>
-        </div>
+        </div >
     );
 }
 

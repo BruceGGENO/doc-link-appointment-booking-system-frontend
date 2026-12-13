@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import Stet from "../assets/stet.gif"
 import Heart from "../assets/heart.gif"
+import Members from "../assets/group.png"
 import {
     Users,
     Stethoscope,
@@ -34,13 +34,13 @@ function HomePage() {
         <div className="space-y-8">
 
             <section
-                className="flex justify-between relative overflow-hidden  border-[#0EA5E9]
-                   rounded-2xl p-8 lg:p-10 shadow-sm shadow-[#0EA5E9]"
+                className="flex justify-between relative overflow-hidden  border-[#b35c24]
+                   rounded-2xl p-8 lg:p-10 shadow-sm shadow-[#b35c24]"
             >
                 <div className="relative">
 
 
-                    <h1 className="text-3xl text-[#0EA5E9] lg:text-4xl font-bold mt-4">
+                    <h1 className="text-3xl text-[#b35c24] lg:text-4xl font-bold mt-4">
                         Welcome to DocLink
                     </h1>
 
@@ -69,20 +69,20 @@ function HomePage() {
                                 to={item.path}
                                 className="group bg-white border border-slate-200 rounded-xl p-6 
                            transition-all duration-300 ease-in-out
-                           hover:bg-sky-50 hover:border-sky-300 
+                           hover:bg-[#f1e6df] hover:border-[#b35c24]
                            hover:shadow-lg hover:-translate-y-1"
                             >
                                 <div className="flex justify-between items-center">
-                                    {/* Icon Container */}
-                                    <div className="text-sky-500 p-3 rounded-lg transition-colors duration-300 group-hover:text-sky-600 group-hover:bg-sky-100">
+
+                                    <div className="text-[#b35c24] p-3 rounded-lg transition-colors duration-300 group-hover:text-[#b35c24] group-hover:animate-bounce">
                                         <Icon size={24} />
                                     </div>
 
-                                    {/* Arrow */}
+
                                     <ArrowUpRight
                                         size={20}
-                                        className="text-sky-500 transition-all duration-300 
-                                   group-hover:text-sky-600 group-hover:-translate-y-1 group-hover:translate-x-1"
+                                        className="text-[#b35c24] transition-all duration-300 
+                                   group-hover:text-[#b35c24] group-hover:-translate-y-1 group-hover:translate-x-1"
                                     />
                                 </div>
 
@@ -90,7 +90,7 @@ function HomePage() {
                                     {item.title}
                                 </h3>
 
-                                <p className="mt-2 text-sm text-slate-500 transition-colors duration-300 group-hover:text-sky-700/70">
+                                <p className="mt-2 text-sm text-slate-500 transition-colors duration-300">
                                     {item.description}
                                 </p>
                             </Link>

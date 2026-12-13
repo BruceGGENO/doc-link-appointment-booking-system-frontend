@@ -8,13 +8,13 @@ function NotFoundPage() {
 
                 <div
                     className="w-20 h-20 mx-auto
-                     text-[#0EA5E9] rounded-2xl
-                     flex items-center justify-center"
+                     text-[#b35c24] rounded-2xl
+                     flex items-center justify-center animate-pulse"
                 >
                     <SearchX size={40} />
                 </div>
 
-                <h1 className="text-7xl font-bold text-[#0EA5E9] mt-6">
+                <h1 className="text-7xl font-bold text-[#b35c24] mt-6">
                     404
                 </h1>
 
@@ -29,7 +29,7 @@ function NotFoundPage() {
                 <Link
                     to="/"
                     className="inline-flex items-center gap-2 mt-8
-                     bg-[#0EA5E9] hover:bg-[#466a7a]
+                     bg-[#b35c24] hover:bg-[#7a5036]
                      text-white px-6 py-3 rounded-lg
                      font-medium transition-colors"
                 >

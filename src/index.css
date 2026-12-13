@@ -1,1 +1,20 @@
 @import "tailwindcss";
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #b45b23;
+    --color-primary-dark: #934619;
+    --color-primary-light: #fcf4ed;
+    --color-primary-border: #ebd2c0;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+    overflow: hidden;
+}
+
+button {
+    cursor: pointer;
+}
