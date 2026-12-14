@@ -37,7 +37,6 @@ function ConsultationRoomPage() {
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
 
-    // Load consultation rooms
     async function loadConsultationRooms(selectedFilter) {
         setLoading(true);
         setError("");
@@ -60,12 +59,10 @@ function ConsultationRoomPage() {
         }
     }
 
-    // Load all consultation rooms when the page opens
     useEffect(() => {
         loadConsultationRooms("all");
     }, []);
 
-    // Handle input changes
     function handleChange(event) {
         const { name, value } = event.target;
 
@@ -75,7 +72,6 @@ function ConsultationRoomPage() {
         }));
     }
 
-    // Reset the form
     function resetForm() {
         setForm({
             roomNumber: "",
@@ -85,7 +81,6 @@ function ConsultationRoomPage() {
         setEditingId(null);
     }
 
-    // Create or update a consultation room
     async function handleSubmit(event) {
         event.preventDefault();
 
@@ -130,7 +125,6 @@ function ConsultationRoomPage() {
         }
     }
 
-    // Populate the form for editing
     function handleEdit(room) {
         setEditingId(room.id);
 
@@ -143,7 +137,6 @@ function ConsultationRoomPage() {
         setError("");
     }
 
-    // Cancel editing
     function handleCancel() {
         resetForm();
 
@@ -151,7 +144,6 @@ function ConsultationRoomPage() {
         setError("");
     }
 
-    // Delete a consultation room
     async function handleDelete(room) {
         const confirmed = window.confirm(
             `Are you sure you want to delete room ${room.roomNumber} (${room.name})?`
@@ -182,7 +174,6 @@ function ConsultationRoomPage() {
         }
     }
 
-    // Switch between all rooms and free rooms
     function handleFilter(selectedFilter) {
         setFilter(selectedFilter);
         setMessage("");
