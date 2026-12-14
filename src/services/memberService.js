@@ -11,3 +11,8 @@ export const updateMember = (id, data) =>
 
 export const deleteMember = (id) =>
     api.delete(`/members/delete/${id}`);
+
+export const searchMembersByLastName = (lastName) =>
+    api.get("/members/by-last-name", {
+        params: { lastName },
+    });

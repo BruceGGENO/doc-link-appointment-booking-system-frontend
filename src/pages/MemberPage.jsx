@@ -10,6 +10,7 @@ import {
     X,
     CheckCircle2,
     AlertCircle,
+    Search,
 } from "lucide-react";
 
 import {
@@ -17,6 +18,7 @@ import {
     createMember,
     updateMember,
     deleteMember,
+    searchMembersByLastName,
 } from "../services/memberService";
 
 import { readError } from "../api/api";
@@ -39,27 +41,33 @@ function MemberPage() {
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
 
-    // Load all members
-    async function loadMembers() {
+    const [searchTerm, setSearchTerm] = useState("");
+    const [activeSearch, setActiveSearch] = useState("");
+
+    async function loadMembers(lastName = "") {
         setLoading(true);
         setError("");
 
         try {
-            const response = await getAllMembers();
+            const response = lastName
+                ? await searchMembersByLastName(lastName)
+                : await getAllMembers();
+
             setMembers(response.data);
+            setActiveSearch(lastName);
+
         } catch (error) {
             setError(readError(error));
+
         } finally {
             setLoading(false);
         }
     }
 
-    // Load members when the page opens
     useEffect(() => {
         loadMembers();
     }, []);
 
-    // Handle all five form inputs
     function handleChange(e) {
         setForm((previousForm) => ({
             ...previousForm,
@@ -67,13 +75,11 @@ function MemberPage() {
         }));
     }
 
-    // Reset the form
     function resetForm() {
         setForm(initialForm);
         setEditingId(null);
     }
 
-    // Create or update a member
     async function handleSubmit(e) {
         e.preventDefault();
 
@@ -88,7 +94,6 @@ function MemberPage() {
             email: form.email.trim(),
         };
 
-        // Prevent whitespace-only inputs
         if (Object.values(data).some((value) => !value)) {
             setError("All fields are required.");
             return;
@@ -109,7 +114,7 @@ function MemberPage() {
 
             resetForm();
 
-            await loadMembers();
+            await loadMembers(activeSearch);
         } catch (error) {
             setError(readError(error));
         } finally {
@@ -117,7 +122,6 @@ function MemberPage() {
         }
     }
 
-    // Populate the form for editing
     function handleEdit(member) {
         setEditingId(member.id);
 
@@ -133,7 +137,6 @@ function MemberPage() {
         setError("");
     }
 
-    // Cancel editing
     function handleCancel() {
         resetForm();
 
@@ -141,7 +144,6 @@ function MemberPage() {
         setError("");
     }
 
-    // Delete a member
     async function handleDelete(member) {
         const confirmed = window.confirm(
             `Are you sure you want to delete ${member.firstName} ${member.lastName}?`
@@ -164,7 +166,7 @@ function MemberPage() {
                 resetForm();
             }
 
-            await loadMembers();
+            await loadMembers(activeSearch);
         } catch (error) {
             setError(readError(error));
         } finally {
@@ -172,7 +174,29 @@ function MemberPage() {
         }
     }
 
-    // Shared input styling
+    async function handleSearch(e) {
+        e.preventDefault();
+
+        setMessage("");
+
+        const lastName = searchTerm.trim();
+
+        if (!lastName) {
+            setError("Please enter a last name to search.");
+            return;
+        }
+
+        await loadMembers(lastName);
+    }
+
+    async function handleClearSearch() {
+        setSearchTerm("");
+        setMessage("");
+        setError("");
+
+        await loadMembers();
+    }
+
     const inputClass =
         "w-full rounded-xl border border-slate-200 " +
         "bg-white px-4 py-3 text-sm text-slate-800 " +
@@ -187,7 +211,6 @@ function MemberPage() {
     return (
         <div className="space-y-6">
 
-            {/* Page heading */}
             <section
                 className="flex items-center justify-between gap-4
                    rounded-2xl border border-primary-border
@@ -216,7 +239,6 @@ function MemberPage() {
                 </div>
             </section>
 
-            {/* Success message */}
             {message && (
                 <div
                     role="status"
@@ -229,7 +251,6 @@ function MemberPage() {
                 </div>
             )}
 
-            {/* Error message */}
             {error && (
                 <div
                     role="alert"
@@ -242,7 +263,6 @@ function MemberPage() {
                 </div>
             )}
 
-            {/* Add and edit form */}
             <section
                 className="rounded-2xl border border-slate-200
                    bg-white p-6"
@@ -294,7 +314,6 @@ function MemberPage() {
                             />
                         </div>
 
-                        {/* Last name */}
                         <div>
                             <label htmlFor="lastName" className={labelClass}>
                                 Last name
@@ -313,7 +332,6 @@ function MemberPage() {
                             />
                         </div>
 
-                        {/* Member number */}
                         <div>
                             <label htmlFor="memberNumber" className={labelClass}>
                                 Member number
@@ -332,7 +350,6 @@ function MemberPage() {
                             />
                         </div>
 
-                        {/* Phone number */}
                         <div>
                             <label htmlFor="phone" className={labelClass}>
                                 Phone number
@@ -351,7 +368,6 @@ function MemberPage() {
                             />
                         </div>
 
-                        {/* Email address */}
                         <div className="sm:col-span-2">
                             <label htmlFor="email" className={labelClass}>
                                 Email address
@@ -372,7 +388,6 @@ function MemberPage() {
 
                     </div>
 
-                    {/* Form buttons */}
                     <div className="mt-6 flex flex-wrap justify-end gap-3">
 
                         {editingId !== null && (
@@ -421,7 +436,6 @@ function MemberPage() {
                 </form>
             </section>
 
-            {/* Members table */}
             <section
                 className="overflow-hidden rounded-2xl
                    border border-slate-200 bg-white"
@@ -437,6 +451,112 @@ function MemberPage() {
                         All members
                     </h2>
                 </div>
+
+
+                <div className="border-b border-slate-100 p-6">
+
+                    <form onSubmit={handleSearch}>
+
+                        <label
+                            htmlFor="searchLastName"
+                            className={labelClass}
+                        >
+                            Search by last name
+                        </label>
+
+                        <div className="flex flex-col gap-3 sm:flex-row">
+
+                            {/* Search input */}
+                            <div className="relative min-w-0 flex-1">
+
+                                <Search
+                                    size={19}
+                                    className="pointer-events-none absolute left-4
+                     top-1/2 -translate-y-1/2
+                     text-slate-400"
+                                />
+
+                                <input
+                                    id="searchLastName"
+                                    type="text"
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    placeholder="Enter member's last name"
+                                    disabled={loading || saving}
+                                    className="w-full rounded-xl border
+                     border-slate-200 bg-white
+                     py-3 pl-12 pr-4 text-sm
+                     text-slate-800 outline-none
+                     transition-all
+                     placeholder:text-slate-400
+                     focus:border-primary
+                     focus:ring-2 focus:ring-primary/10
+                     disabled:bg-slate-50"
+                                />
+
+                            </div>
+
+                            {/* Search button */}
+                            <button
+                                type="submit"
+                                disabled={loading || saving}
+                                className="inline-flex items-center
+                   justify-center gap-2 rounded-xl
+                   bg-primary px-5 py-3
+                   text-sm font-medium text-white
+                   shadow-sm transition-colors
+                   hover:bg-primary-dark
+                   disabled:cursor-not-allowed
+                   disabled:opacity-50"
+                            >
+                                <Search size={17} />
+                                Search
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={handleClearSearch}
+                                disabled={
+                                    loading ||
+                                    saving ||
+                                    (!searchTerm && !activeSearch)
+                                }
+                                className="inline-flex items-center
+                   justify-center gap-2 rounded-xl
+                   border border-slate-200
+                   bg-white px-5 py-3
+                   text-sm font-medium text-slate-600
+                   transition-colors hover:bg-slate-50
+                   disabled:cursor-not-allowed
+                   disabled:opacity-50"
+                            >
+                                <X size={17} />
+                                Clear
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    {/* Search results summary */}
+                    {activeSearch && !loading && (
+                        <div
+                            className="mt-4 flex items-center gap-2
+                 rounded-lg bg-primary-light
+                 px-4 py-3 text-sm text-primary"
+                        >
+                            <Search size={16} className="shrink-0" />
+
+                            <span>
+                                {members.length}{" "}
+                                {members.length === 1 ? "member" : "members"}{" "}
+                                found for "{activeSearch}"
+                            </span>
+                        </div>
+                    )}
+
+                </div>
+
 
                 {loading ? (
                     <p className="p-6 text-sm text-slate-500">
@@ -484,8 +604,8 @@ function MemberPage() {
                                             className="px-6 py-10 text-center
                                  text-slate-500"
                                         >
-                                            {error
-                                                ? "Unable to load members."
+                                            {activeSearch
+                                                ? `No members found with the last name "${activeSearch}".`
                                                 : "No members to display."}
                                         </td>
                                     </tr>
@@ -494,8 +614,8 @@ function MemberPage() {
                                         <tr
                                             key={member.id}
                                             className={`transition-colors ${editingId === member.id
-                                                    ? "bg-primary-light"
-                                                    : "hover:bg-slate-50"
+                                                ? "bg-primary-light"
+                                                : "hover:bg-slate-50"
                                                 }`}
                                         >
 
