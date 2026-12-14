@@ -14,3 +14,4 @@ export const deleteConsultationRoom = (id) =>
 
 export const getFreeConsultationRooms = () =>
     api.get("/consultation-rooms/free");
+

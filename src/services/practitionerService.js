@@ -14,3 +14,23 @@ export const deletePractitioner = (id) =>
 
 export const getPractitionerById = (id) =>
     api.get(`/practitioners/${id}`);
+
+export const addMedicalFieldToPractitioner = (
+    practitionerId,
+    medicalFieldId
+) =>
+    api.put(
+        `/practitioners/${practitionerId}/medical-fields/${medicalFieldId}`
+    );
+
+export const changeConsultationRoom = (
+    practitionerId,
+    roomNumber
+) =>
+    api.patch(
+        `/practitioners/${practitionerId}/consultation-room`,
+        null,
+        {
+            params: { roomNumber }
+        }
+    );

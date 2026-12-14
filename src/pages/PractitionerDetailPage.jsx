@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 
@@ -9,17 +10,32 @@ import {
     HeartPulse,
     AlertCircle,
     ShieldCheck,
+    Settings,
+    Plus,
+    ArrowLeftRight,
+    CheckCircle,
 } from "lucide-react";
 
 import {
     getPractitionerById,
+    addMedicalFieldToPractitioner,
+    changeConsultationRoom,
 } from "../services/practitionerService";
 
 import {
     getMembersOfPractitioner,
 } from "../services/memberService";
 
+import {
+    getAllMedicalFields,
+} from "../services/medicalFieldService";
+
+import {
+    getFreeConsultationRooms,
+} from "../services/consultationRoomService";
+
 import { readError } from "../api/api";
+
 
 export default function PractitionerDetailPage() {
 
@@ -30,6 +46,24 @@ export default function PractitionerDetailPage() {
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+
+    const [medicalFields, setMedicalFields] = useState([]);
+    const [freeRooms, setFreeRooms] = useState([]);
+
+    const [selectedMedicalField, setSelectedMedicalField] =
+        useState("");
+
+    const [selectedRoomNumber, setSelectedRoomNumber] =
+        useState("");
+
+    const [success, setSuccess] = useState("");
+    const [assignmentError, setAssignmentError] = useState("");
+
+    const [loadingOptions, setLoadingOptions] = useState(true);
+    const [addingField, setAddingField] = useState(false);
+    const [changingRoom, setChangingRoom] = useState(false);
+
 
     useEffect(() => {
 
@@ -82,6 +116,141 @@ export default function PractitionerDetailPage() {
         };
 
     }, [id]);
+
+
+    // R9: Load assignment options
+    useEffect(() => {
+        let active = true;
+
+        async function loadAssignmentOptions() {
+            setLoadingOptions(true);
+            setAssignmentError("");
+            setSuccess("");
+
+            setSelectedMedicalField("");
+            setSelectedRoomNumber("");
+
+            setMedicalFields([]);
+            setFreeRooms([]);
+
+            try {
+                const [fieldsResponse, roomsResponse] =
+                    await Promise.all([
+                        getAllMedicalFields(),
+                        getFreeConsultationRooms(),
+                    ]);
+
+                if (!active) return;
+
+                setMedicalFields(fieldsResponse.data);
+                setFreeRooms(roomsResponse.data);
+
+            } catch (error) {
+                if (active) {
+                    setAssignmentError(readError(error));
+                }
+
+            } finally {
+                if (active) {
+                    setLoadingOptions(false);
+                }
+            }
+        }
+
+        loadAssignmentOptions();
+
+        return () => {
+            active = false;
+        };
+
+    }, [id]);
+
+
+    async function refreshPractitioner() {
+        const response = await getPractitionerById(id);
+
+        setPractitioner(response.data);
+    }
+
+    async function refreshFreeRooms() {
+        const response = await getFreeConsultationRooms();
+
+        setFreeRooms(response.data);
+    }
+
+
+    async function handleAddMedicalField(event) {
+        event.preventDefault();
+
+        setAssignmentError("");
+        setSuccess("");
+
+        if (!selectedMedicalField) {
+            setAssignmentError("Please select a medical field.");
+            return;
+        }
+
+        setAddingField(true);
+
+        try {
+            const response = await addMedicalFieldToPractitioner(
+                id,
+                selectedMedicalField
+            );
+
+            setSuccess(response.data);
+
+            setSelectedMedicalField("");
+
+            await refreshPractitioner();
+
+        } catch (error) {
+            setAssignmentError(readError(error));
+
+        } finally {
+            setAddingField(false);
+        }
+    }
+
+
+    async function handleChangeConsultationRoom(event) {
+        event.preventDefault();
+
+        setAssignmentError("");
+        setSuccess("");
+
+        if (!selectedRoomNumber) {
+            setAssignmentError(
+                "Please select a consultation room."
+            );
+            return;
+        }
+
+        setChangingRoom(true);
+
+        try {
+            const response = await changeConsultationRoom(
+                id,
+                Number(selectedRoomNumber)
+            );
+
+            setSuccess(response.data);
+
+            setSelectedRoomNumber("");
+
+            await Promise.all([
+                refreshPractitioner(),
+                refreshFreeRooms(),
+            ]);
+
+        } catch (error) {
+            setAssignmentError(readError(error));
+
+        } finally {
+            setChangingRoom(false);
+        }
+    }
+
 
 
     return (
@@ -326,6 +495,262 @@ export default function PractitionerDetailPage() {
                         </section>
 
                     </div>
+
+
+                    {/* R9: Manage practitioner assignments */}
+                    <section
+                        className="rounded-2xl border border-slate-200
+               bg-white p-6 shadow-sm"
+                    >
+
+                        {/* Section heading */}
+                        <div className="mb-6 flex items-center gap-3">
+
+                            <div
+                                className="flex h-11 w-11 shrink-0
+                       items-center justify-center
+                       rounded-xl bg-primary-light
+                       text-primary"
+                            >
+                                <Settings size={22} />
+                            </div>
+
+                            <div>
+                                <h2 className="text-lg font-semibold text-slate-800">
+                                    Manage practitioner assignments
+                                </h2>
+
+                                <p className="mt-1 text-sm text-slate-500">
+                                    Assign medical specialties and update
+                                    the consultation room.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        {/* Success message */}
+                        {success && (
+                            <div
+                                role="status"
+                                className="mb-5 flex items-center gap-3
+                       rounded-xl border border-green-200
+                       bg-green-50 px-4 py-3
+                       text-sm text-green-700"
+                            >
+                                <CheckCircle size={19} />
+                                {success}
+                            </div>
+                        )}
+
+                        {/* Assignment error */}
+                        {assignmentError && (
+                            <div
+                                role="alert"
+                                className="mb-5 flex items-center gap-3
+                       rounded-xl border border-red-200
+                       bg-red-50 px-4 py-3
+                       text-sm text-red-600"
+                            >
+                                <AlertCircle size={19} />
+                                {assignmentError}
+                            </div>
+                        )}
+
+                        <div className="grid gap-6 xl:grid-cols-2">
+
+                            {/* Add medical field */}
+                            <form
+                                onSubmit={handleAddMedicalField}
+                                className="space-y-4 rounded-xl
+                       border border-slate-200 p-5"
+                            >
+
+                                <div className="flex items-center gap-2">
+                                    <HeartPulse
+                                        size={21}
+                                        className="text-primary"
+                                    />
+
+                                    <h3 className="font-semibold text-slate-700">
+                                        Medical field
+                                    </h3>
+                                </div>
+
+                                <div>
+                                    <label
+                                        htmlFor="medicalField"
+                                        className="mb-2 block text-sm
+                               font-medium text-slate-600"
+                                    >
+                                        Select a medical field
+                                    </label>
+
+                                    <select
+                                        id="medicalField"
+                                        value={selectedMedicalField}
+                                        onChange={(event) =>
+                                            setSelectedMedicalField(
+                                                event.target.value
+                                            )
+                                        }
+                                        disabled={
+                                            loadingOptions ||
+                                            addingField ||
+                                            changingRoom
+                                        }
+                                        required
+                                        className="w-full rounded-xl border
+                               border-slate-200 bg-white
+                               px-4 py-3 text-sm text-slate-700
+                               outline-none transition-all
+                               focus:border-primary
+                               focus:ring-2 focus:ring-primary/20
+                               disabled:opacity-50"
+                                    >
+
+                                        <option value="">
+                                            {loadingOptions
+                                                ? "Loading medical fields..."
+                                                : "Select a medical field"}
+                                        </option>
+
+                                        {medicalFields.map((field) => (
+                                            <option
+                                                key={field.id}
+                                                value={field.id}
+                                            >
+                                                {field.name}
+                                            </option>
+                                        ))}
+
+                                    </select>
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    disabled={
+                                        loadingOptions ||
+                                        addingField ||
+                                        changingRoom ||
+                                        !selectedMedicalField
+                                    }
+                                    className="inline-flex w-full items-center
+                           justify-center gap-2 rounded-xl
+                           bg-primary px-5 py-3 text-sm
+                           font-semibold text-white shadow-sm
+                           transition-all hover:opacity-90
+                           disabled:cursor-not-allowed
+                           disabled:opacity-50"
+                                >
+                                    <Plus size={18} />
+
+                                    {addingField
+                                        ? "Adding medical field..."
+                                        : "Add medical field"}
+                                </button>
+
+                            </form>
+
+                            {/* Change consultation room */}
+                            <form
+                                onSubmit={handleChangeConsultationRoom}
+                                className="space-y-4 rounded-xl
+                       border border-slate-200 p-5"
+                            >
+
+                                <div className="flex items-center gap-2">
+                                    <DoorOpen
+                                        size={21}
+                                        className="text-primary"
+                                    />
+
+                                    <h3 className="font-semibold text-slate-700">
+                                        Consultation room
+                                    </h3>
+                                </div>
+
+                                <div>
+                                    <label
+                                        htmlFor="consultationRoom"
+                                        className="mb-2 block text-sm
+                               font-medium text-slate-600"
+                                    >
+                                        Select a free consultation room
+                                    </label>
+
+                                    <select
+                                        id="consultationRoom"
+                                        value={selectedRoomNumber}
+                                        onChange={(event) =>
+                                            setSelectedRoomNumber(
+                                                event.target.value
+                                            )
+                                        }
+                                        disabled={
+                                            loadingOptions ||
+                                            addingField ||
+                                            changingRoom ||
+                                            freeRooms.length === 0
+                                        }
+                                        required
+                                        className="w-full rounded-xl border
+                               border-slate-200 bg-white
+                               px-4 py-3 text-sm text-slate-700
+                               outline-none transition-all
+                               focus:border-primary
+                               focus:ring-2 focus:ring-primary/20
+                               disabled:opacity-50"
+                                    >
+
+                                        <option value="">
+                                            {loadingOptions
+                                                ? "Loading consultation rooms..."
+                                                : freeRooms.length === 0
+                                                    ? "No free consultation rooms"
+                                                    : "Select a consultation room"}
+                                        </option>
+
+                                        {freeRooms.map((room) => (
+                                            <option
+                                                key={room.id}
+                                                value={room.roomNumber}
+                                            >
+                                                Room {room.roomNumber} - {room.name}
+                                            </option>
+                                        ))}
+
+                                    </select>
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    disabled={
+                                        loadingOptions ||
+                                        addingField ||
+                                        changingRoom ||
+                                        !selectedRoomNumber
+                                    }
+                                    className="inline-flex w-full items-center
+                           justify-center gap-2 rounded-xl
+                           bg-primary px-5 py-3 text-sm
+                           font-semibold text-white shadow-sm
+                           transition-all hover:opacity-90
+                           disabled:cursor-not-allowed
+                           disabled:opacity-50"
+                                >
+                                    <ArrowLeftRight size={18} />
+
+                                    {changingRoom
+                                        ? "Changing consultation room..."
+                                        : "Change consultation room"}
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </section>
+
 
                     {/* Members table */}
                     <section
