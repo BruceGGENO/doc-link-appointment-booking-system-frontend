@@ -16,3 +16,6 @@ export const searchMembersByLastName = (lastName) =>
     api.get("/members/by-last-name", {
         params: { lastName },
     });
+
+export const getMembersOfPractitioner = (practitionerId) =>
+    api.get(`/members/of-practitioner/${practitionerId}`);

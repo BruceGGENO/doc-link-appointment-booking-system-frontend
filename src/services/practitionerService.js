@@ -11,3 +11,6 @@ export const updatePractitioner = (id, data) =>
 
 export const deletePractitioner = (id) =>
     api.delete(`/practitioners/delete/${id}`);
+
+export const getPractitionerById = (id) =>
+    api.get(`/practitioners/${id}`);
