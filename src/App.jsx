@@ -9,6 +9,7 @@ import MemberPage from "./pages/MemberPage";
 import PractitionerPage from "./pages/PractitionerPage";
 import PractitionerDetailPage from "./pages/PractitionerDetailPage";
 import BookingPage from "./pages/BookingPage";
+import BookingFormPage from "./pages/BookingFormPage";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
         <Route path="practitioners" element={<PractitionerPage />} />
         <Route path="practitioners/:id" element={<PractitionerDetailPage />} />
         <Route path="bookings" element={<BookingPage />} />
+        <Route path="bookings/new" element={<BookingFormPage />} />
 
 
         <Route path="*" element={<NotFoundPage />} />
