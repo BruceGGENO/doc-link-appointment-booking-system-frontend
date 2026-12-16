@@ -7,11 +7,19 @@ import {
     Filter,
     Plus,
     AlertCircle,
+    CheckCircle,
+    Check,
+    X,
+    Trash2,
+    LoaderCircle,
 } from "lucide-react";
+
 
 import {
     getAllBookings,
     getBookingsByStatus,
+    updateBookingStatus,
+    deleteBooking,
 } from "../services/bookingService";
 
 import { readError } from "../api/api";
@@ -25,6 +33,16 @@ const statusStyles = {
 };
 
 
+const actionButtonStyles = `
+    inline-flex items-center justify-center gap-1.5
+    rounded-lg border px-3 py-2
+    text-xs font-semibold
+    transition-all duration-200
+    disabled:cursor-not-allowed
+    disabled:opacity-50
+`;
+
+
 export default function BookingPage() {
 
     const [bookings, setBookings] = useState([]);
@@ -35,6 +53,14 @@ export default function BookingPage() {
 
     const [error, setError] = useState("");
 
+    const [success, setSuccess] = useState("");
+
+    const [processing, setProcessing] = useState(false);
+
+    const [refreshKey, setRefreshKey] = useState(0);
+
+
+
 
     useEffect(() => {
 
@@ -44,7 +70,6 @@ export default function BookingPage() {
 
             setLoading(true);
             setError("");
-            setBookings([]);
 
             try {
 
@@ -53,9 +78,9 @@ export default function BookingPage() {
                         ? await getAllBookings()
                         : await getBookingsByStatus(status);
 
-                if (!active) return;
-
-                setBookings(response.data);
+                if (active) {
+                    setBookings(response.data);
+                }
 
             } catch (error) {
 
@@ -78,7 +103,72 @@ export default function BookingPage() {
             active = false;
         };
 
-    }, [status]);
+    }, [status, refreshKey]);
+
+    async function handleStatusChange(id, newStatus) {
+
+        if (processing || loading) return;
+
+        setError("");
+        setSuccess("");
+        setProcessing(true);
+
+        try {
+
+            const response = await updateBookingStatus(
+                id,
+                newStatus
+            );
+
+            setSuccess(response.data);
+
+            setRefreshKey((previous) => previous + 1);
+
+        } catch (error) {
+
+            setError(readError(error));
+
+        } finally {
+
+            setProcessing(false);
+
+        }
+    }
+
+
+    async function handleDelete(id) {
+
+        if (processing || loading) return;
+
+        const confirmed = window.confirm(
+            "Are you sure you want to delete this booking?"
+        );
+
+        if (!confirmed) return;
+
+        setError("");
+        setSuccess("");
+        setProcessing(true);
+
+        try {
+
+            const response = await deleteBooking(id);
+
+            setSuccess(response.data);
+
+            setRefreshKey((previous) => previous + 1);
+
+        } catch (error) {
+
+            setError(readError(error));
+
+        } finally {
+
+            setProcessing(false);
+
+        }
+    }
+
 
 
     return (
@@ -127,6 +217,23 @@ export default function BookingPage() {
                     {error}
                 </div>
             )}
+
+
+            {/* Success message */}
+            {success && (
+                <div
+                    role="status"
+                    className="flex items-center gap-3
+                   rounded-xl border border-green-200
+                   bg-green-50 px-4 py-3
+                   text-sm text-green-700"
+                >
+                    <CheckCircle size={19} className="shrink-0" />
+
+                    {success}
+                </div>
+            )}
+
 
             {/* Status filter */}
             <section
@@ -238,6 +345,21 @@ export default function BookingPage() {
 
                 </div>
 
+                {processing && (
+                    <div className="flex items-center gap-2
+                    text-sm text-primary">
+
+                        <LoaderCircle
+                            size={17}
+                            className="animate-spin"
+                        />
+
+                        Processing booking...
+
+                    </div>
+                )}
+
+
                 {/* Table content */}
                 <div className="overflow-x-auto">
 
@@ -271,6 +393,9 @@ export default function BookingPage() {
                                 <th className="px-6 py-4">
                                     Status
                                 </th>
+                                <th className="px-6 py-4 text-right">
+                                    Actions
+                                </th>
                             </tr>
                         </thead>
 
@@ -280,7 +405,7 @@ export default function BookingPage() {
 
                                 <tr>
                                     <td
-                                        colSpan={6}
+                                        colSpan={7}
                                         className="px-6 py-12
                                                text-center
                                                text-slate-500"
@@ -293,7 +418,7 @@ export default function BookingPage() {
 
                                 <tr>
                                     <td
-                                        colSpan={6}
+                                        colSpan={7}
                                         className="px-6 py-12
                                                text-center
                                                text-slate-500"
@@ -368,6 +493,106 @@ export default function BookingPage() {
                                             </span>
 
                                         </td>
+
+
+                                        {/* R12: Booking actions */}
+                                        <td className="px-6 py-4">
+
+                                            <div className="flex flex-wrap items-center
+                    justify-end gap-2">
+
+                                                {/* Accept a requested booking */}
+                                                {booking.status === "REQUESTED" && (
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            handleStatusChange(
+                                                                booking.id,
+                                                                "ACCEPTED"
+                                                            )
+                                                        }
+                                                        disabled={processing || loading}
+                                                        className={`${actionButtonStyles}
+                    border-blue-200 bg-blue-50
+                    text-blue-600 hover:bg-blue-100`}
+                                                    >
+                                                        <Check size={14} />
+
+                                                        ACCEPTED
+
+                                                    </button>
+
+                                                )}
+
+                                                {/* Mark an accepted booking as attended */}
+                                                {booking.status === "ACCEPTED" && (
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() =>
+                                                            handleStatusChange(
+                                                                booking.id,
+                                                                "ATTENDED"
+                                                            )
+                                                        }
+                                                        disabled={processing || loading}
+                                                        className={`${actionButtonStyles}
+                    border-green-200 bg-green-50
+                    text-green-600 hover:bg-green-100`}
+                                                    >
+                                                        <CheckCircle size={14} />
+
+                                                        ATTENDED
+
+                                                    </button>
+
+                                                )}
+
+                                                {/* Decline a requested or accepted booking */}
+                                                {(booking.status === "REQUESTED" ||
+                                                    booking.status === "ACCEPTED") && (
+
+                                                        <button
+                                                            type="button"
+                                                            onClick={() =>
+                                                                handleStatusChange(
+                                                                    booking.id,
+                                                                    "DECLINED"
+                                                                )
+                                                            }
+                                                            disabled={processing || loading}
+                                                            className={`${actionButtonStyles}
+                    border-red-200 bg-red-50
+                    text-red-600 hover:bg-red-100`}
+                                                        >
+                                                            <X size={14} />
+
+                                                            DECLINED
+
+                                                        </button>
+
+                                                    )}
+
+                                                {/* Delete booking */}
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleDelete(booking.id)}
+                                                    disabled={processing || loading}
+                                                    className={`${actionButtonStyles}
+                border-red-200 bg-white
+                text-red-600 hover:bg-red-50`}
+                                                >
+                                                    <Trash2 size={14} />
+
+                                                    Delete
+
+                                                </button>
+
+                                            </div>
+
+                                        </td>
+
 
                                     </tr>
 

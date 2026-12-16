@@ -10,3 +10,12 @@ export const getBookingsByStatus = (status) =>
 
 export const saveBooking = (booking) =>
     api.post("/bookings/save", booking);
+
+export const updateBookingStatus = (id, status) =>
+    api.patch(`/bookings/${id}/status`, null, {
+        params: { status },
+    });
+
+// R12: Delete a booking
+export const deleteBooking = (id) =>
+    api.delete(`/bookings/delete/${id}`);
