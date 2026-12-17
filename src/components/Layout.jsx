@@ -185,14 +185,6 @@ function Layout() {
 
                         </div>
 
-                        <div
-                            className="flex h-10 w-10 shrink-0
-                         items-center justify-center
-                         rounded-full border-2
-                         text-sm font-bold text-[#b35c24]"
-                        >
-                            BG
-                        </div>
 
                     </header>
 

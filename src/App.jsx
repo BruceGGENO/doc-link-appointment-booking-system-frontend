@@ -11,6 +11,7 @@ import PractitionerDetailPage from "./pages/PractitionerDetailPage";
 import BookingPage from "./pages/BookingPage";
 import BookingFormPage from "./pages/BookingFormPage";
 import BookingDetailPage from "./pages/BookingDetailPage";
+import MemberHistoryPage from "./pages/MemberHistoryPage";
 
 function App() {
   return (
@@ -24,9 +25,9 @@ function App() {
         <Route path="practitioners" element={<PractitionerPage />} />
         <Route path="practitioners/:id" element={<PractitionerDetailPage />} />
         <Route path="/bookings" element={<BookingPage />} />
-
         <Route path="/bookings/:id" element={<BookingDetailPage />} />
         <Route path="bookings/new" element={<BookingFormPage />} />
+        <Route path="/members/:memberNumber/consultation-notes" element={<MemberHistoryPage />} />
 
 
         <Route path="*" element={<NotFoundPage />} />

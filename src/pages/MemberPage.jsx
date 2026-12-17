@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { Link } from "react-router"
 
 import {
     Users,
@@ -11,6 +12,7 @@ import {
     CheckCircle2,
     AlertCircle,
     Search,
+    History
 } from "lucide-react";
 
 import {
@@ -647,7 +649,22 @@ function MemberPage() {
 
                                                 <div className="flex justify-end gap-2">
 
-                                                    {/* Edit button */}
+                                                    <Link
+                                                        to={`/members/${encodeURIComponent(
+                                                            member.memberNumber
+                                                        )}/consultation-notes`}
+                                                        className="inline-flex items-center gap-2
+               rounded-lg bg-primary/10
+               px-3 py-2 text-xs font-medium
+               text-primary transition-all
+               hover:bg-primary/20"
+                                                    >
+
+                                                        <History size={16} />
+
+                                                        History
+
+                                                    </Link>
                                                     <button
                                                         type="button"
                                                         onClick={() => handleEdit(member)}
