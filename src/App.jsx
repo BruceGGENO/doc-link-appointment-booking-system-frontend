@@ -10,6 +10,7 @@ import PractitionerPage from "./pages/PractitionerPage";
 import PractitionerDetailPage from "./pages/PractitionerDetailPage";
 import BookingPage from "./pages/BookingPage";
 import BookingFormPage from "./pages/BookingFormPage";
+import BookingDetailPage from "./pages/BookingDetailPage";
 
 function App() {
   return (
@@ -22,7 +23,9 @@ function App() {
         <Route path="members" element={<MemberPage />} />
         <Route path="practitioners" element={<PractitionerPage />} />
         <Route path="practitioners/:id" element={<PractitionerDetailPage />} />
-        <Route path="bookings" element={<BookingPage />} />
+        <Route path="/bookings" element={<BookingPage />} />
+
+        <Route path="/bookings/:id" element={<BookingDetailPage />} />
         <Route path="bookings/new" element={<BookingFormPage />} />
 
 

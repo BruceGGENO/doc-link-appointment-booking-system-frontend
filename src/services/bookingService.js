@@ -16,6 +16,8 @@ export const updateBookingStatus = (id, status) =>
         params: { status },
     });
 
-// R12: Delete a booking
 export const deleteBooking = (id) =>
     api.delete(`/bookings/delete/${id}`);
+
+export const getBookingById = (id) =>
+    api.get(`/bookings/${id}`);

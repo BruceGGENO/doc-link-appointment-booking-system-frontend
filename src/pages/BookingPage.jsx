@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 
@@ -455,15 +454,18 @@ export default function BookingPage() {
                                             {index + 1}
                                         </td>
 
-                                        <td className="whitespace-nowrap px-6 py-4">
+                                        <td className="px-6 py-4">
+
                                             <Link
                                                 to={`/bookings/${booking.id}`}
-                                                className="font-medium
-                                                       text-primary
-                                                       hover:underline"
+                                                className="font-medium text-primary
+                   transition-all hover:underline"
                                             >
+
                                                 {booking.bookingDate}
+
                                             </Link>
+
                                         </td>
 
                                         <td className="px-6 py-4">
