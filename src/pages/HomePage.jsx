@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import Heart from "../assets/heart.gif"
-import Members from "../assets/group.png"
+
 import {
     Users,
     Stethoscope,
@@ -35,7 +35,7 @@ function HomePage() {
 
             <section
                 className="flex justify-between relative overflow-hidden  border-[#b35c24]
-                   rounded-2xl p-8 lg:p-10 shadow-sm shadow-[#b35c24]"
+                   rounded-2xl p-8 lg:p-10 shadow-xl shadow-gray-300"
             >
                 <div className="relative">
 

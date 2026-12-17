@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link } from 'react-router';
+import Doc from "../assets/lab-coat.gif"
 
 import {
     Stethoscope,
@@ -189,12 +190,11 @@ export default function PractitionerPage() {
     return (
         <div className="space-y-6">
 
-            {/* Page heading */}
             <section
                 className="flex items-center justify-between
                  gap-4 rounded-2xl border
                  border-primary/20 bg-white
-                 p-8 shadow-sm"
+                 p-8 shadow-xl shadow-gray-300"
             >
                 <div>
                     <h1
@@ -216,11 +216,10 @@ export default function PractitionerPage() {
                    rounded-2xl bg-primary-light
                    text-primary"
                 >
-                    <Stethoscope size={30} />
+                    <img src={Doc} />
                 </div>
             </section>
 
-            {/* Success message */}
             {message && (
                 <div
                     role="status"
@@ -234,7 +233,6 @@ export default function PractitionerPage() {
                 </div>
             )}
 
-            {/* Error message */}
             {error && (
                 <div
                     role="alert"
@@ -248,7 +246,6 @@ export default function PractitionerPage() {
                 </div>
             )}
 
-            {/* Practitioner form */}
             <section
                 className="rounded-2xl border
                  border-slate-200 bg-white p-6"
@@ -279,7 +276,6 @@ export default function PractitionerPage() {
 
                     <div className="grid gap-5 md:grid-cols-3">
 
-                        {/* First name */}
                         <div>
                             <label
                                 htmlFor="firstName"
@@ -301,7 +297,6 @@ export default function PractitionerPage() {
                             />
                         </div>
 
-                        {/* Last name */}
                         <div>
                             <label
                                 htmlFor="lastName"
@@ -323,7 +318,6 @@ export default function PractitionerPage() {
                             />
                         </div>
 
-                        {/* License number */}
                         <div>
                             <label
                                 htmlFor="licenseNumber"
@@ -347,7 +341,6 @@ export default function PractitionerPage() {
 
                     </div>
 
-                    {/* Form buttons */}
                     <div
                         className="mt-6 flex flex-wrap
                      justify-end gap-3"
@@ -401,7 +394,6 @@ export default function PractitionerPage() {
                 </form>
             </section>
 
-            {/* Practitioners table */}
             <section
                 className="overflow-hidden rounded-2xl
                  border border-slate-200 bg-white"
@@ -485,7 +477,6 @@ export default function PractitionerPage() {
                                                 {index + 1}
                                             </td>
 
-                                            {/* Link required by R7 */}
                                             <td className="px-6 py-4">
                                                 <Link
                                                     to={`/practitioners/${p.id}`}
@@ -505,21 +496,18 @@ export default function PractitionerPage() {
                                                 {p.licenseNumber}
                                             </td>
 
-                                            {/* Consultation room */}
                                             <td className="px-6 py-4 text-slate-700">
                                                 {p.consultationRoom
                                                     ? p.consultationRoom.roomNumber
                                                     : "-"}
                                             </td>
 
-                                            {/* Medical fields */}
                                             <td className="px-6 py-4 text-slate-700">
                                                 {p.medicalFields
                                                     ?.map((field) => field.name)
                                                     .join(", ") || "-"}
                                             </td>
 
-                                            {/* Actions */}
                                             <td className="px-6 py-4">
                                                 <div
                                                     className="flex items-center

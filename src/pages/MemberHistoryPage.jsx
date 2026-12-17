@@ -134,8 +134,6 @@ export default function MemberHistoryPage() {
 
         <div className="space-y-6">
 
-            {/* Back to members */}
-
             <Link
                 to="/members"
                 className="inline-flex items-center gap-2
@@ -149,8 +147,6 @@ export default function MemberHistoryPage() {
 
             </Link>
 
-
-            {/* Page header */}
 
             <section
                 className="flex flex-wrap items-center
@@ -185,8 +181,6 @@ export default function MemberHistoryPage() {
             </section>
 
 
-            {/* Error message */}
-
             {error && (
 
                 <div
@@ -209,8 +203,6 @@ export default function MemberHistoryPage() {
             )}
 
 
-            {/* Success message */}
-
             {success && (
 
                 <div
@@ -232,15 +224,11 @@ export default function MemberHistoryPage() {
 
             )}
 
-
-            {/* Member summary */}
-
             <section
                 className="grid grid-cols-1 gap-5
                            sm:grid-cols-2"
             >
 
-                {/* Member number */}
 
                 <div
                     className="flex items-center gap-4
@@ -272,8 +260,6 @@ export default function MemberHistoryPage() {
 
                 </div>
 
-
-                {/* Total consultation notes */}
 
                 <div
                     className="flex items-center gap-4
@@ -308,15 +294,11 @@ export default function MemberHistoryPage() {
             </section>
 
 
-            {/* Consultation notes table */}
-
             <section
                 className="overflow-hidden rounded-2xl
                            border border-slate-200
                            bg-white shadow-sm"
             >
-
-                {/* Table header */}
 
                 <div
                     className="flex items-center gap-3
@@ -348,9 +330,6 @@ export default function MemberHistoryPage() {
                     </div>
 
                 </div>
-
-
-                {/* Loading state */}
 
                 {loading ? (
 
@@ -472,8 +451,6 @@ export default function MemberHistoryPage() {
                                                    hover:bg-slate-50"
                                     >
 
-                                        {/* Row number */}
-
                                         <td
                                             className="px-6 py-5
                                                        text-slate-500"
@@ -481,8 +458,6 @@ export default function MemberHistoryPage() {
                                             {index + 1}
                                         </td>
 
-
-                                        {/* Written date */}
 
                                         <td
                                             className="whitespace-nowrap
@@ -503,9 +478,6 @@ export default function MemberHistoryPage() {
 
                                         </td>
 
-
-                                        {/* Diagnosis */}
-
                                         <td
                                             className="max-w-xs
                                                        whitespace-pre-wrap
@@ -518,8 +490,6 @@ export default function MemberHistoryPage() {
                                         </td>
 
 
-                                        {/* Advice */}
-
                                         <td
                                             className="max-w-sm
                                                        whitespace-pre-wrap
@@ -529,9 +499,6 @@ export default function MemberHistoryPage() {
                                         >
                                             {note.advice || "—"}
                                         </td>
-
-
-                                        {/* Follow-up days */}
 
                                         <td
                                             className="whitespace-nowrap
@@ -556,9 +523,6 @@ export default function MemberHistoryPage() {
                                             </span>
 
                                         </td>
-
-
-                                        {/* Delete action */}
 
                                         <td className="px-6 py-5">
 

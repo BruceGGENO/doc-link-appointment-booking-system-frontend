@@ -256,7 +256,6 @@ export default function PractitionerDetailPage() {
     return (
         <div className="space-y-6">
 
-            {/* Back navigation */}
             <Link
                 to="/practitioners"
                 className="inline-flex items-center gap-2
@@ -267,7 +266,6 @@ export default function PractitionerDetailPage() {
                 Back to practitioners
             </Link>
 
-            {/* Error message */}
             {error && (
                 <div
                     role="alert"
@@ -281,7 +279,6 @@ export default function PractitionerDetailPage() {
                 </div>
             )}
 
-            {/* Loading state */}
             {loading && (
                 <div
                     className="rounded-2xl border
@@ -296,7 +293,6 @@ export default function PractitionerDetailPage() {
             {!loading && practitioner && (
                 <>
 
-                    {/* Practitioner profile */}
                     <section
                         className="flex flex-wrap items-center
                      justify-between gap-5
@@ -307,7 +303,6 @@ export default function PractitionerDetailPage() {
 
                         <div className="flex items-center gap-5">
 
-                            {/* Practitioner initials */}
                             <div
                                 className="flex h-20 w-20 shrink-0
                          items-center justify-center
@@ -361,10 +356,8 @@ export default function PractitionerDetailPage() {
 
                     </section>
 
-                    {/* Information cards */}
                     <div className="grid gap-5 md:grid-cols-3">
 
-                        {/* Consultation room */}
                         <section
                             className="rounded-2xl border
                        border-slate-200 bg-white
@@ -402,7 +395,6 @@ export default function PractitionerDetailPage() {
 
                         </section>
 
-                        {/* Medical fields */}
                         <section
                             className="rounded-2xl border
                        border-slate-200 bg-white
@@ -460,7 +452,6 @@ export default function PractitionerDetailPage() {
                             </div>
                         </section>
 
-                        {/* Associated members */}
                         <section
                             className="rounded-2xl border
                        border-slate-200 bg-white
@@ -497,13 +488,10 @@ export default function PractitionerDetailPage() {
                     </div>
 
 
-                    {/* R9: Manage practitioner assignments */}
                     <section
                         className="rounded-2xl border border-slate-200
                bg-white p-6 shadow-sm"
                     >
-
-                        {/* Section heading */}
                         <div className="mb-6 flex items-center gap-3">
 
                             <div
@@ -528,7 +516,6 @@ export default function PractitionerDetailPage() {
 
                         </div>
 
-                        {/* Success message */}
                         {success && (
                             <div
                                 role="status"
@@ -542,7 +529,6 @@ export default function PractitionerDetailPage() {
                             </div>
                         )}
 
-                        {/* Assignment error */}
                         {assignmentError && (
                             <div
                                 role="alert"
@@ -558,7 +544,6 @@ export default function PractitionerDetailPage() {
 
                         <div className="grid gap-6 xl:grid-cols-2">
 
-                            {/* Add medical field */}
                             <form
                                 onSubmit={handleAddMedicalField}
                                 className="space-y-4 rounded-xl
@@ -651,7 +636,6 @@ export default function PractitionerDetailPage() {
 
                             </form>
 
-                            {/* Change consultation room */}
                             <form
                                 onSubmit={handleChangeConsultationRoom}
                                 className="space-y-4 rounded-xl
@@ -751,8 +735,6 @@ export default function PractitionerDetailPage() {
 
                     </section>
 
-
-                    {/* Members table */}
                     <section
                         className="overflow-hidden rounded-2xl
                      border border-slate-200 bg-white"

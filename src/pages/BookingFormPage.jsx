@@ -170,7 +170,6 @@ export default function BookingFormPage() {
     return (
         <div className="space-y-6">
 
-            {/* Back navigation */}
             <Link
                 to="/bookings"
                 className="inline-flex items-center gap-2
@@ -181,7 +180,6 @@ export default function BookingFormPage() {
                 Back to bookings
             </Link>
 
-            {/* Page header */}
             <section
                 className="flex flex-wrap items-center
                        justify-between gap-5 rounded-2xl
@@ -211,7 +209,6 @@ export default function BookingFormPage() {
                 </div>
             </section>
 
-            {/* Error message */}
             {error && (
                 <div
                     role="alert"
@@ -225,13 +222,11 @@ export default function BookingFormPage() {
                 </div>
             )}
 
-            {/* Booking form */}
             <section
                 className="rounded-2xl border border-slate-200
                        bg-white p-6 shadow-sm"
             >
 
-                {/* Form heading */}
                 <div className="mb-6 flex items-center gap-3">
 
                     <div
@@ -256,10 +251,8 @@ export default function BookingFormPage() {
 
                 <form onSubmit={handleSubmit} className="space-y-6">
 
-                    {/* Member and practitioner */}
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
 
-                        {/* Member dropdown */}
                         <div>
 
                             <label
@@ -300,7 +293,6 @@ export default function BookingFormPage() {
 
                         </div>
 
-                        {/* Practitioner dropdown */}
                         <div>
 
                             <label
@@ -341,7 +333,6 @@ export default function BookingFormPage() {
 
                     </div>
 
-                    {/* Booking date */}
                     <div className="max-w-md">
 
                         <label
@@ -364,7 +355,6 @@ export default function BookingFormPage() {
 
                     </div>
 
-                    {/* Consultation reason */}
                     <div>
 
                         <label
@@ -388,7 +378,6 @@ export default function BookingFormPage() {
 
                     </div>
 
-                    {/* Status information */}
                     <div
                         className="flex items-start gap-3
                                rounded-xl bg-primary-light
@@ -402,7 +391,6 @@ export default function BookingFormPage() {
                         </p>
                     </div>
 
-                    {/* Form buttons */}
                     <div
                         className="flex flex-wrap items-center
                                justify-end gap-3

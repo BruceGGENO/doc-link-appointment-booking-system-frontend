@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link } from "react-router"
+import Members from "../assets/members.gif"
 
 import {
     Users,
@@ -216,8 +217,7 @@ function MemberPage() {
             <section
                 className="flex items-center justify-between gap-4
                    rounded-2xl border border-primary-border
-                   bg-white p-6 shadow-sm
-                   shadow-primary/10 sm:p-8"
+                   bg-white p-6 shadow-xl shadow-gray-300 sm:p-8"
             >
                 <div>
                     <h1
@@ -237,7 +237,7 @@ function MemberPage() {
                      items-center justify-center rounded-2xl
                      bg-primary-light text-primary sm:flex"
                 >
-                    <Users size={32} strokeWidth={1.7} />
+                    <img src={Members} />
                 </div>
             </section>
 
@@ -296,8 +296,6 @@ function MemberPage() {
                         className="grid grid-cols-1 gap-5
                        sm:grid-cols-2 xl:grid-cols-3"
                     >
-
-                        {/* First name */}
                         <div>
                             <label htmlFor="firstName" className={labelClass}>
                                 First name
@@ -468,7 +466,6 @@ function MemberPage() {
 
                         <div className="flex flex-col gap-3 sm:flex-row">
 
-                            {/* Search input */}
                             <div className="relative min-w-0 flex-1">
 
                                 <Search
@@ -498,7 +495,6 @@ function MemberPage() {
 
                             </div>
 
-                            {/* Search button */}
                             <button
                                 type="submit"
                                 disabled={loading || saving}
@@ -540,7 +536,6 @@ function MemberPage() {
 
                     </form>
 
-                    {/* Search results summary */}
                     {activeSearch && !loading && (
                         <div
                             className="mt-4 flex items-center gap-2
@@ -683,7 +678,6 @@ function MemberPage() {
                                                         Edit
                                                     </button>
 
-                                                    {/* Delete button */}
                                                     <button
                                                         type="button"
                                                         onClick={() => handleDelete(member)}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
+import Calendarr from "../assets/december.gif"
 
 import {
     CalendarDays,
@@ -173,12 +174,11 @@ export default function BookingPage() {
     return (
         <div className="space-y-6">
 
-            {/* Page header */}
             <section
                 className="flex flex-wrap items-center
                        justify-between gap-5 rounded-2xl
                        border border-primary/20 bg-white
-                       p-8 shadow-sm"
+                       p-8 shadow-xl shadow-gray-300"
             >
                 <div>
                     <h1
@@ -199,11 +199,10 @@ export default function BookingPage() {
                            justify-center rounded-2xl
                            bg-primary-light text-primary"
                 >
-                    <CalendarDays size={30} />
+                    <img src={Calendarr} />
                 </div>
             </section>
 
-            {/* Error message */}
             {error && (
                 <div
                     role="alert"
@@ -218,7 +217,6 @@ export default function BookingPage() {
             )}
 
 
-            {/* Success message */}
             {success && (
                 <div
                     role="status"
@@ -234,7 +232,6 @@ export default function BookingPage() {
             )}
 
 
-            {/* Status filter */}
             <section
                 className="rounded-2xl border border-slate-200
                        bg-white p-6 shadow-sm"
@@ -278,24 +275,22 @@ export default function BookingPage() {
                                focus:border-primary
                                focus:ring-2 focus:ring-primary/20"
                     >
-                        <option value="ALL">All</option>
-                        <option value="REQUESTED">REQUESTED</option>
-                        <option value="ACCEPTED">ACCEPTED</option>
-                        <option value="ATTENDED">ATTENDED</option>
-                        <option value="DECLINED">DECLINED</option>
+                        <option value="ALL" className='p-3'>All</option>
+                        <option value="REQUESTED" className='p-5 rounded-md'>REQUESTED</option>
+                        <option value="ACCEPTED" className='p-5 rounded-md'>ACCEPTED</option>
+                        <option value="ATTENDED" className='p-5 rounded-md'>ATTENDED</option>
+                        <option value="DECLINED" className='p-5 rounded-md'>DECLINED</option>
                     </select>
 
                 </div>
             </section>
 
-            {/* Bookings table */}
             <section
                 className="overflow-hidden rounded-2xl
                        border border-slate-200 bg-white
                        shadow-sm"
             >
 
-                {/* Table heading */}
                 <div
                     className="flex flex-wrap items-center
                            justify-between gap-4
@@ -359,7 +354,6 @@ export default function BookingPage() {
                 )}
 
 
-                {/* Table content */}
                 <div className="overflow-x-auto">
 
                     <table className="w-full text-left text-sm">
@@ -497,13 +491,11 @@ export default function BookingPage() {
                                         </td>
 
 
-                                        {/* R12: Booking actions */}
                                         <td className="px-6 py-4">
 
                                             <div className="flex flex-wrap items-center
                     justify-end gap-2">
 
-                                                {/* Accept a requested booking */}
                                                 {booking.status === "REQUESTED" && (
 
                                                     <button
@@ -527,7 +519,6 @@ export default function BookingPage() {
 
                                                 )}
 
-                                                {/* Mark an accepted booking as attended */}
                                                 {booking.status === "ACCEPTED" && (
 
                                                     <button
@@ -551,7 +542,6 @@ export default function BookingPage() {
 
                                                 )}
 
-                                                {/* Decline a requested or accepted booking */}
                                                 {(booking.status === "REQUESTED" ||
                                                     booking.status === "ACCEPTED") && (
 
@@ -576,7 +566,6 @@ export default function BookingPage() {
 
                                                     )}
 
-                                                {/* Delete booking */}
                                                 <button
                                                     type="button"
                                                     onClick={() => handleDelete(booking.id)}

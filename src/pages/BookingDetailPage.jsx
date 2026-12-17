@@ -217,7 +217,6 @@ export default function BookingDetailPage() {
 
         <div className="space-y-6">
 
-            {/* Back to bookings */}
 
             <Link
                 to="/bookings"
@@ -231,8 +230,6 @@ export default function BookingDetailPage() {
 
             </Link>
 
-
-            {/* Page header */}
 
             <section
                 className="flex flex-wrap items-center
@@ -267,8 +264,6 @@ export default function BookingDetailPage() {
             </section>
 
 
-            {/* Error message */}
-
             {error && (
 
                 <div
@@ -289,8 +284,6 @@ export default function BookingDetailPage() {
 
             )}
 
-
-            {/* Success message */}
 
             {success && (
 
@@ -313,8 +306,6 @@ export default function BookingDetailPage() {
             )}
 
 
-            {/* Loading state */}
-
             {loading && (
 
                 <div
@@ -335,13 +326,9 @@ export default function BookingDetailPage() {
             )}
 
 
-            {/* Booking content */}
-
             {!loading && booking && (
 
                 <>
-
-                    {/* Booking information */}
 
                     <section
                         className="rounded-2xl border
@@ -373,8 +360,6 @@ export default function BookingDetailPage() {
                                        sm:grid-cols-2"
                         >
 
-                            {/* Booking date */}
-
                             <div
                                 className="rounded-xl border
                                            border-slate-200 p-5"
@@ -401,9 +386,6 @@ export default function BookingDetailPage() {
                                 </p>
 
                             </div>
-
-
-                            {/* Booking status */}
 
                             <div
                                 className="rounded-xl border
@@ -441,9 +423,6 @@ export default function BookingDetailPage() {
 
                             </div>
 
-
-                            {/* Member information */}
-
                             <div
                                 className="rounded-xl border
                                            border-slate-200 p-5"
@@ -475,9 +454,6 @@ export default function BookingDetailPage() {
                                 </p>
 
                             </div>
-
-
-                            {/* Practitioner information */}
 
                             <div
                                 className="rounded-xl border
@@ -513,9 +489,6 @@ export default function BookingDetailPage() {
 
                         </div>
 
-
-                        {/* Booking reason */}
-
                         <div
                             className="mt-5 rounded-xl
                                        bg-slate-50 p-5"
@@ -532,9 +505,6 @@ export default function BookingDetailPage() {
                         </div>
 
                     </section>
-
-
-                    {/* Consultation note section */}
 
                     <section
                         className="rounded-2xl border
@@ -576,8 +546,6 @@ export default function BookingDetailPage() {
                                 className="space-y-5"
                             >
 
-                                {/* Diagnosis */}
-
                                 <div>
 
                                     <label
@@ -602,9 +570,6 @@ export default function BookingDetailPage() {
 
                                 </div>
 
-
-                                {/* Advice */}
-
                                 <div>
 
                                     <label
@@ -628,9 +593,6 @@ export default function BookingDetailPage() {
                                     />
 
                                 </div>
-
-
-                                {/* Follow-up days */}
 
                                 <div className="max-w-sm">
 
@@ -658,9 +620,6 @@ export default function BookingDetailPage() {
                                     />
 
                                 </div>
-
-
-                                {/* Submit button */}
 
                                 <div className="flex justify-end">
 
@@ -725,8 +684,6 @@ export default function BookingDetailPage() {
 
                     </section>
 
-
-                    {/* Link to member consultation history */}
 
                     {booking.member?.memberNumber && (
 

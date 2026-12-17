@@ -1,5 +1,6 @@
-
 import { useEffect, useState } from "react";
+
+import Door from "../assets/door.gif"
 
 import {
     DoorOpen,
@@ -186,12 +187,10 @@ function ConsultationRoomPage() {
     return (
         <div className="space-y-6">
 
-            {/* Page heading */}
             <section
                 className="flex items-center justify-between gap-4
                    rounded-2xl border border-primary-border
-                   bg-white p-6 shadow-sm
-                   shadow-primary/10 sm:p-8"
+                   bg-white p-6 shadow-xl shadow-gray-300 sm:p-8"
             >
                 <div>
                     <h1
@@ -211,11 +210,10 @@ function ConsultationRoomPage() {
                      items-center justify-center rounded-2xl
                      bg-primary-light text-primary sm:flex"
                 >
-                    <DoorOpen size={32} strokeWidth={1.7} />
+                    <img src={Door} />
                 </div>
             </section>
 
-            {/* Success message */}
             {message && (
                 <div
                     role="status"
@@ -228,7 +226,6 @@ function ConsultationRoomPage() {
                 </div>
             )}
 
-            {/* Error message */}
             {error && (
                 <div
                     role="alert"
@@ -241,7 +238,6 @@ function ConsultationRoomPage() {
                 </div>
             )}
 
-            {/* Add and edit form */}
             <section
                 className="rounded-2xl border border-slate-200
                    bg-white p-6"
@@ -273,7 +269,6 @@ function ConsultationRoomPage() {
                      xl:flex-row xl:items-end"
                 >
 
-                    {/* Room number */}
                     <div className="min-w-0 xl:w-1/4">
 
                         <label
@@ -306,7 +301,6 @@ function ConsultationRoomPage() {
 
                     </div>
 
-                    {/* Room name */}
                     <div className="min-w-0 flex-1">
 
                         <label
@@ -338,7 +332,6 @@ function ConsultationRoomPage() {
 
                     </div>
 
-                    {/* Form buttons */}
                     <div className="flex flex-wrap gap-2">
 
                         <button
@@ -386,13 +379,11 @@ function ConsultationRoomPage() {
                 </form>
             </section>
 
-            {/* Consultation rooms table */}
             <section
                 className="overflow-hidden rounded-2xl
                    border border-slate-200 bg-white"
             >
 
-                {/* Table heading and filters */}
                 <div className="space-y-4 border-b border-slate-100 p-6">
 
                     <div className="flex items-center gap-3">
@@ -405,7 +396,6 @@ function ConsultationRoomPage() {
                         </h2>
                     </div>
 
-                    {/* Filter buttons */}
                     <div className="flex flex-wrap gap-2">
 
                         <button
@@ -494,8 +484,8 @@ function ConsultationRoomPage() {
                                         <tr
                                             key={room.id}
                                             className={`transition-colors ${editingId === room.id
-                                                    ? "bg-primary-light"
-                                                    : "hover:bg-slate-50"
+                                                ? "bg-primary-light"
+                                                : "hover:bg-slate-50"
                                                 }`}
                                         >
 
@@ -515,7 +505,6 @@ function ConsultationRoomPage() {
 
                                                 <div className="flex justify-end gap-2">
 
-                                                    {/* Edit button */}
                                                     <button
                                                         type="button"
                                                         onClick={() => handleEdit(room)}
@@ -534,7 +523,6 @@ function ConsultationRoomPage() {
                                                         Edit
                                                     </button>
 
-                                                    {/* Delete button */}
                                                     <button
                                                         type="button"
                                                         onClick={() => handleDelete(room)}

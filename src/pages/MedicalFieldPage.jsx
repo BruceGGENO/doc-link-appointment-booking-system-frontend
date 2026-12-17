@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 
+import Heart2 from "../assets/heart2.gif"
+
 import { HeartPulse, Plus, Pencil, Trash2, X, CheckCircle2, AlertCircle, } from "lucide-react";
 
 import { getAllMedicalFields, createMedicalField, updateMedicalField, deleteMedicalField } from "../services/medicalFieldService";
@@ -128,8 +130,7 @@ function MedicalFieldPage() {
             <section
                 className="flex items-center justify-between gap-4
                    rounded-2xl 
-                   bg-white p-6 shadow-sm
-                   shadow-primary sm:p-8"
+                   bg-white p-6 shadow-xl shadow-gray-300 sm:p-8"
             >
                 <div>
                     <h1
@@ -149,7 +150,7 @@ function MedicalFieldPage() {
                      items-center justify-center rounded-2xl
                      text-primary sm:flex"
                 >
-                    <HeartPulse size={32} strokeWidth={1.7} />
+                    <img src={Heart2} />
                 </div>
             </section>
 
@@ -179,7 +180,6 @@ function MedicalFieldPage() {
                 </div>
             )}
 
-            {/* Add and edit form */}
             <section
                 className="rounded-2xl border border-slate-200
                    bg-white p-6"
@@ -308,7 +308,6 @@ function MedicalFieldPage() {
 
                         <table className="w-full text-left text-sm">
 
-                            {/* Table headings */}
                             <thead
                                 className="border-b border-slate-200
                            bg-primary-light/60 text-md
@@ -362,7 +361,6 @@ function MedicalFieldPage() {
                                             <td className="px-6 py-4 text-lg">
                                                 <div className="flex justify-end gap-2">
 
-                                                    {/* Edit button */}
                                                     <button
                                                         type="button"
                                                         onClick={() => handleEdit(field)}
@@ -381,7 +379,6 @@ function MedicalFieldPage() {
                                                         Edit
                                                     </button>
 
-                                                    {/* Delete button */}
                                                     <button
                                                         type="button"
                                                         onClick={() => handleDelete(field)}

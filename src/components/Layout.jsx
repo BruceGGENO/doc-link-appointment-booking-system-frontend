@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink, Outlet } from "react-router";
+import { Link, NavLink, Outlet } from "react-router";
 import HeartLogo from '../assets/heart-rate.png'
 
 
@@ -94,13 +94,13 @@ function Layout() {
                          items-center justify-center
                          rounded-xl shadow-sm"
                         >
-                            <img src={HeartLogo} />
+                            <Link to='/'><img src={HeartLogo} /></Link>
                         </div>
 
                         <div>
-                            <h1 className="text-2xl font-bold tracking-tight">
+                            <Link to='/' className="text-2xl font-bold tracking-tight">
                                 DocLink
-                            </h1>
+                            </Link>
 
                             <p className="mt-1 text-[10px] text-white/70">
                                 Appointment Booking System
